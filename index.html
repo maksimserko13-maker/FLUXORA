@@ -16,9 +16,9 @@ canvas{display:block;width:100%;height:100%}
 .sub{font-size:9px;letter-spacing:3px;color:#8995a8;margin-top:5px}
 .stats{text-align:right;font-size:12px;color:#c5d2e0;line-height:1.8}
 #message{position:absolute;top:91px;left:50%;transform:translateX(-50%);color:#ffad8b;font-size:11px;letter-spacing:2px;white-space:nowrap;z-index:2;text-shadow:0 0 12px #ff5738}
-#musicToggle,#pauseButton{position:absolute;z-index:5;right:17px;padding:9px 12px;border:1px solid #53677d;border-radius:20px;background:#111d2bdd;color:#b9dce8;font-size:10px;letter-spacing:1px}
+#musicToggle,#pauseButton{position:absolute;z-index:15;right:17px;padding:10px 13px;border:1px solid #53677d;border-radius:20px;background:#111d2bee;color:#b9dce8;font-size:11px;letter-spacing:1px;display:block}
 #musicToggle{top:90px}
-#pauseButton{top:132px;border-color:#ff7954;color:#ffb08d}
+#pauseButton{top:135px;border-color:#ff7954;color:#ffb08d;display:none}
 #controls{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 18px;z-index:3}
 .pad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:5px}
 .ctrl{border:1px solid #53677d;background:linear-gradient(145deg,#26394bdd,#111d2bdd);color:white;border-radius:12px;font-size:20px;display:flex;justify-content:center;align-items:center;touch-action:none;box-shadow:0 5px 15px #0006}
@@ -32,7 +32,7 @@ canvas{display:block;width:100%;height:100%}
 .start{width:100%;padding:17px;border:1px solid #ff7954;border-radius:9px;background:linear-gradient(110deg,#8c3027,#e65a38);color:white;font-size:14px;font-weight:bold;letter-spacing:4px;box-shadow:0 0 25px #e65a3833;margin-top:10px}
 .start:active{transform:scale(.97)}
 .info{color:#77879a;font-size:10px;letter-spacing:2px;margin-top:25px;line-height:2}
-#pauseOverlay{z-index:12;background:#08090ded;backdrop-filter:blur(9px)}
+#pauseOverlay{z-index:20;background:#08090ded;backdrop-filter:blur(9px)}
 #pauseOverlay .panel{max-width:330px}
 .pauseTitle{font-size:35px;letter-spacing:7px;color:#ff9876;text-shadow:0 0 20px #e65a38;margin-bottom:12px}
 .pauseSub{font-size:10px;letter-spacing:3px;color:#8294a8;margin-bottom:30px}
@@ -50,7 +50,7 @@ canvas{display:block;width:100%;height:100%}
  .tagline{margin:18px 0}
  .info{margin-top:12px}
  #musicToggle{top:65px}
- #pauseButton{top:105px}
+ #pauseButton{top:108px}
 }
 </style>
 </head>
@@ -64,7 +64,7 @@ canvas{display:block;width:100%;height:100%}
 </div>
 
 <div id="message">FIND THE PORTAL</div>
-<button id="musicToggle">♫ MUSIC ON</button>
+<button id="musicToggle">♫ PLAY MENU MUSIC</button>
 <button id="pauseButton">Ⅱ PAUSE</button>
 
 <div id="controls">
@@ -115,6 +115,8 @@ const pauseOverlay=document.getElementById("pauseOverlay");
 const levelText=document.getElementById("level");
 const energyText=document.getElementById("energy");
 const message=document.getElementById("message");
+const musicButton=document.getElementById("musicToggle");
+const pauseButton=document.getElementById("pauseButton");
 
 let orientation=0,visualAngle=0,rotationStart=0,rotationTarget=0,rotationTime=0,rotating=false;
 let level=1,energy=0,running=false,lastTime=0,elapsed=0;
@@ -128,7 +130,7 @@ const maps=[
  ["S.....",".##...","...#..","##.#..","......",".....P"]
 ];
 
-/* AUDIO SYSTEM — TWO DIFFERENT SOUNDTRACKS */
+/* AUDIO SYSTEM */
 let audioContext=null;
 let masterGain=null;
 let musicGain=null;
@@ -136,6 +138,7 @@ let musicEnabled=true;
 let musicTimer=null;
 let musicStep=0;
 let musicMode="menu";
+let audioStarted=false;
 
 function initAudio(){
  if(audioContext)return;
@@ -170,7 +173,6 @@ function playMusicNote(freq,duration,volume,type,delay=0){
  tone(freq,duration,type,volume,delay,musicGain);
 }
 
-/* ATMOSPHERIC MENU MUSIC */
 function menuMusicTick(){
  if(!audioContext||!musicEnabled||musicMode!=="menu")return;
  const notes=[110,164.81,220,164.81,130.81,196,246.94,196];
@@ -184,7 +186,6 @@ function menuMusicTick(){
  musicStep++;
 }
 
-/* MORE ENERGETIC GAME MUSIC */
 function gameMusicTick(){
  if(!audioContext||!musicEnabled||musicMode!=="game")return;
  const melody=[261.63,329.63,392,493.88,392,329.63,293.66,349.23];
@@ -209,6 +210,7 @@ function startMusic(mode){
  if(!musicEnabled)return;
  musicMode=mode;
  musicStep=0;
+ audioStarted=true;
  if(mode==="menu")menuMusicTick();
  else gameMusicTick();
  musicTimer=setInterval(mode==="menu"?menuMusicTick:gameMusicTick,mode==="menu"?1250:430);
@@ -218,15 +220,39 @@ function stopMusic(){
  if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
 }
 
+function updateMusicButton(){
+ if(!musicEnabled){
+  musicButton.textContent="♫ MUSIC OFF";
+ }else if(!audioStarted){
+  musicButton.textContent="♫ PLAY MENU MUSIC";
+ }else{
+  musicButton.textContent="♫ MUSIC ON";
+ }
+}
+
 function toggleMusic(){
+ initAudio();
+ if(!audioContext)return;
+
+ if(audioContext.state==="suspended")audioContext.resume();
+
+ /* First tap starts the menu soundtrack instead of switching it off. */
+ if(!audioStarted){
+  musicEnabled=true;
+  startMusic(running?"game":"menu");
+  updateMusicButton();
+  return;
+ }
+
  musicEnabled=!musicEnabled;
- const button=document.getElementById("musicToggle");
- button.textContent=musicEnabled?"♫ MUSIC ON":"♫ MUSIC OFF";
+
  if(!musicEnabled){
   stopMusic();
  }else{
   startMusic(running?"game":"menu");
  }
+
+ updateMusicButton();
 }
 
 function soundRotate(){
@@ -251,7 +277,7 @@ function soundHazard(){
  tone(110,.35,"sine",.06,.08);
 }
 
-document.getElementById("musicToggle").addEventListener("click",toggleMusic);
+musicButton.addEventListener("click",toggleMusic);
 
 /* PAUSE AND MENU */
 function pauseGame(){
@@ -268,7 +294,7 @@ function resumeGame(){
  running=true;
  lastTime=0;
  message.textContent="FIND THE PORTAL";
- startMusic("game");
+ if(musicEnabled)startMusic("game");
 }
 
 function returnToMenu(){
@@ -278,11 +304,13 @@ function returnToMenu(){
  pauseOverlay.classList.add("hidden");
  complete.style.display="none";
  menu.classList.remove("hidden");
+ pauseButton.style.display="none";
  message.textContent="FIND THE PORTAL";
- startMusic("menu");
+ if(musicEnabled)startMusic("menu");
+ updateMusicButton();
 }
 
-document.getElementById("pauseButton").addEventListener("click",pauseGame);
+pauseButton.addEventListener("click",pauseGame);
 document.getElementById("resume").addEventListener("click",resumeGame);
 document.getElementById("returnMenu").addEventListener("click",returnToMenu);
 
@@ -450,7 +478,7 @@ function drawTile(x,y,type,time){
  }
 }
 
-/* VISIBLE MOVING ENERGY BARRIER */
+/* MOVING ENERGY BARRIER */
 function hazardPosition(time){
  return{
   x:2.5+2*Math.sin(time*.00125),
@@ -469,7 +497,7 @@ function drawHazard(time){
  ctx.shadowBlur=25;
  ctx.shadowColor="#ff302f";
  ctx.strokeStyle="#ff3d38";
- ctx.lineWidth:4*s;
+ ctx.lineWidth=4*s;
  ctx.globalAlpha=.85;
  ctx.beginPath();
  ctx.moveTo(-12*s,-18*s);
@@ -673,7 +701,6 @@ function move(dx,dy){
   return;
  }
 
- /* COLLISION WITH MOVING ENERGY BARRIER */
  const hazard=hazardPosition(performance.now());
  if(ny===hazard.y&&Math.abs(nx-hazard.x)<.58){
   message.textContent="DANGER! ENERGY BARRIER!";
@@ -703,6 +730,7 @@ function move(dx,dy){
   moving=false;
   stopMusic();
   soundComplete();
+  pauseButton.style.display="none";
   document.getElementById("finalEnergy").textContent=energy;
   setTimeout(()=>complete.style.display="flex",220);
  }else{
@@ -748,17 +776,22 @@ document.getElementById("start").onclick=()=>{
  menu.classList.add("hidden");
  pauseOverlay.classList.add("hidden");
  running=true;
- startMusic("game");
+ pauseButton.style.display="block";
+ if(musicEnabled)startMusic("game");
+ updateMusicButton();
 };
 
 document.getElementById("next").onclick=()=>{
  level++;
  loadLevel();
  running=true;
- startMusic("game");
+ pauseButton.style.display="block";
+ if(musicEnabled)startMusic("game");
 };
 
 loadLevel();
+updateMusicButton();
+pauseButton.style.display="none";
 requestAnimationFrame(draw);
 </script>
 </body>
