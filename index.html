@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -16,32 +15,101 @@ canvas{display:block;width:100%;height:100%}
 .sub{font-size:9px;letter-spacing:3px;color:#8995a8;margin-top:5px}
 .stats{text-align:right;font-size:12px;color:#c5d2e0;line-height:1.8}
 #message{position:absolute;top:91px;left:50%;transform:translateX(-50%);color:#ffad8b;font-size:11px;letter-spacing:2px;white-space:nowrap;z-index:2;text-shadow:0 0 12px #ff5738}
-#musicToggle,#pauseButton{position:absolute;z-index:15;right:17px;padding:10px 13px;border:1px solid #53677d;border-radius:20px;background:#111d2bee;color:#b9dce8;font-size:11px;letter-spacing:1px;display:block}
+
+/* TOP BUTTONS */
+#musicToggle,#pauseButton{
+ position:absolute;z-index:20;right:17px;
+ padding:10px 14px;border:1px solid #53677d;
+ border-radius:20px;background:#111d2bee;
+ color:#b9dce8;font-size:10px;letter-spacing:1px;
+ box-shadow:0 4px 18px #0008;
+}
 #musicToggle{top:90px}
-#pauseButton{top:135px;border-color:#ff7954;color:#ffb08d;display:none}
+#pauseButton{
+ top:135px;border-color:#ff7954;color:#ffb08d;
+ background:linear-gradient(110deg,#3b2025ee,#172637ee);
+ display:none;font-weight:bold;
+}
+#pauseButton:active,#musicToggle:active{transform:scale(.96)}
+
 #controls{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 18px;z-index:3}
 .pad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:5px}
 .ctrl{border:1px solid #53677d;background:linear-gradient(145deg,#26394bdd,#111d2bdd);color:white;border-radius:12px;font-size:20px;display:flex;justify-content:center;align-items:center;touch-action:none;box-shadow:0 5px 15px #0006}
 .ctrl:active{background:#a83e30;transform:scale(.94)}
 #rotate{width:78px;height:78px;border:1px solid #ff7954;border-radius:50%;background:#391d20dd;color:#ff9674;font-size:12px;font-weight:bold;letter-spacing:1px;box-shadow:0 0 25px #ed573344,inset 0 0 20px #ed573322}
-#menu,#pauseOverlay{position:absolute;inset:0;z-index:10;background:radial-gradient(ellipse at center,#1b3042,#08090d 75%);display:flex;align-items:center;justify-content:center;text-align:center}
-.panel{width:min(88%,370px)}
-.brand{font-size:clamp(38px,12vw,60px);font-weight:900;letter-spacing:9px;text-shadow:0 0 20px #f05c38,0 0 55px #f05c3855}
+
+/* UPDATED MAIN MENU */
+#menu,#pauseOverlay{
+ position:absolute;inset:0;z-index:10;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 38%,#20394d 0%,#101b29 38%,#08090d 78%);
+}
+#menu:before,#pauseOverlay:before{
+ content:"";position:absolute;inset:18px;
+ border:1px solid #52708444;border-radius:18px;
+ pointer-events:none;
+}
+#menu:after{
+ content:"";position:absolute;width:270px;height:270px;
+ border:1px solid #ff795422;border-radius:50%;
+ box-shadow:0 0 55px #ff795411,inset 0 0 55px #ff795411;
+ pointer-events:none;
+}
+.panel{width:min(88%,370px);position:relative;z-index:1}
+.menu-kicker{
+ display:inline-block;padding:8px 13px;
+ border:1px solid #54758a66;border-radius:30px;
+ background:#12233399;color:#9eb8c9;
+ font-size:9px;letter-spacing:3px;margin-bottom:23px;
+}
+.brand{
+ font-size:clamp(38px,12vw,60px);font-weight:900;
+ letter-spacing:9px;color:#f4f7fb;
+ text-shadow:0 0 20px #f05c38,0 0 55px #f05c3855;
+}
 .brandline{font-size:10px;letter-spacing:5px;color:#9ca8b9;margin-top:12px}
-.tagline{margin:35px 0;font-size:11px;letter-spacing:3px;color:#d5dce7}
-.start{width:100%;padding:17px;border:1px solid #ff7954;border-radius:9px;background:linear-gradient(110deg,#8c3027,#e65a38);color:white;font-size:14px;font-weight:bold;letter-spacing:4px;box-shadow:0 0 25px #e65a3833;margin-top:10px}
+.tagline{margin:30px 0 27px;font-size:10px;letter-spacing:2.5px;color:#d5dce7;line-height:1.8}
+.start{
+ width:100%;padding:17px;border:1px solid #ff7954;
+ border-radius:9px;background:linear-gradient(110deg,#8c3027,#e65a38);
+ color:white;font-size:14px;font-weight:bold;letter-spacing:4px;
+ box-shadow:0 0 25px #e65a3833,0 8px 25px #0007;margin-top:10px;
+}
 .start:active{transform:scale(.97)}
-.info{color:#77879a;font-size:10px;letter-spacing:2px;margin-top:25px;line-height:2}
-#pauseOverlay{z-index:20;background:#08090ded;backdrop-filter:blur(9px)}
+.info{color:#77879a;font-size:9px;letter-spacing:2px;margin-top:25px;line-height:2.2}
+.menu-bottom{
+ margin-top:25px;padding-top:14px;border-top:1px solid #ffffff18;
+ color:#536b7d;font-size:8px;letter-spacing:3px;
+}
+
+/* PAUSE MENU */
+#pauseOverlay{
+ z-index:30;background:rgba(5,9,15,.94);
+ backdrop-filter:blur(12px);
+}
 #pauseOverlay .panel{max-width:330px}
-.pauseTitle{font-size:35px;letter-spacing:7px;color:#ff9876;text-shadow:0 0 20px #e65a38;margin-bottom:12px}
+.pauseTitle{
+ font-size:35px;letter-spacing:7px;color:#ff9876;
+ text-shadow:0 0 20px #e65a38;margin-bottom:12px;
+}
 .pauseSub{font-size:10px;letter-spacing:3px;color:#8294a8;margin-bottom:30px}
-.pauseAction{width:100%;padding:15px;margin:6px 0;border:1px solid #53677d;border-radius:8px;background:#172637;color:white;font-weight:bold;letter-spacing:2px}
-.pauseAction.primary{background:linear-gradient(110deg,#8c3027,#e65a38);border-color:#ff7954}
-#complete{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;background:#08090ded;text-align:center}
+.pauseAction{
+ width:100%;padding:16px;margin:7px 0;
+ border:1px solid #53677d;border-radius:8px;
+ background:#172637;color:white;font-weight:bold;letter-spacing:2px;
+}
+.pauseAction.primary{
+ background:linear-gradient(110deg,#8c3027,#e65a38);
+ border-color:#ff7954;box-shadow:0 0 20px #e65a3833;
+}
+.pauseAction:active{transform:scale(.97)}
+#complete{position:absolute;inset:0;z-index:25;display:none;align-items:center;justify-content:center;background:#08090ded;text-align:center}
 #complete h2{font-size:28px;letter-spacing:4px;color:#ff966d}
 #complete button{padding:15px 28px;background:#b6422e;border:0;color:white;border-radius:8px;font-weight:bold}
 .hidden{display:none!important}
+
 @media(max-height:500px){
  #controls{bottom:8px}
  .pad{grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,42px)}
@@ -50,7 +118,9 @@ canvas{display:block;width:100%;height:100%}
  .tagline{margin:18px 0}
  .info{margin-top:12px}
  #musicToggle{top:65px}
- #pauseButton{top:108px}
+ #pauseButton{top:105px}
+ .menu-kicker{margin-bottom:12px}
+ .menu-bottom{margin-top:12px}
 }
 </style>
 </head>
@@ -79,16 +149,19 @@ canvas{display:block;width:100%;height:100%}
 
 <div id="menu">
  <div class="panel">
+  <div class="menu-kicker">XROS GAMES STUDIO PRESENTS</div>
   <div class="brand">FLUXORA</div>
-  <div class="brandline">XROS GAMES STUDIO</div>
-  <div class="tagline">THE WORLD CHANGES WHEN YOU MOVE</div>
+  <div class="brandline">A NEW DIMENSION OF PUZZLES</div>
+  <div class="tagline">THE WORLD CHANGES<br>WHEN YOU MOVE</div>
   <button class="start" id="start">START GAME</button>
   <div class="info">EXPLORE THE UNKNOWN<br>CONTROL THE WORLD<br>FIND YOUR WAY HOME</div>
+  <div class="menu-bottom">SHIFT YOUR WORLD · FIND YOUR PATH</div>
  </div>
 </div>
 
 <div id="pauseOverlay" class="hidden">
  <div class="panel">
+  <div class="menu-kicker">SYSTEM STANDBY</div>
   <div class="pauseTitle">PAUSED</div>
   <div class="pauseSub">GAME TEMPORARILY STOPPED</div>
   <button class="pauseAction primary" id="resume">RESUME GAME</button>
@@ -115,8 +188,8 @@ const pauseOverlay=document.getElementById("pauseOverlay");
 const levelText=document.getElementById("level");
 const energyText=document.getElementById("energy");
 const message=document.getElementById("message");
-const musicButton=document.getElementById("musicToggle");
 const pauseButton=document.getElementById("pauseButton");
+const musicButton=document.getElementById("musicToggle");
 
 let orientation=0,visualAngle=0,rotationStart=0,rotationTarget=0,rotationTime=0,rotating=false;
 let level=1,energy=0,running=false,lastTime=0,elapsed=0;
@@ -135,10 +208,10 @@ let audioContext=null;
 let masterGain=null;
 let musicGain=null;
 let musicEnabled=true;
+let audioStarted=false;
 let musicTimer=null;
 let musicStep=0;
 let musicMode="menu";
-let audioStarted=false;
 
 function initAudio(){
  if(audioContext)return;
@@ -202,6 +275,12 @@ function gameMusicTick(){
  musicStep++;
 }
 
+function updateMusicButton(){
+ if(!musicEnabled)musicButton.textContent="♫ MUSIC OFF";
+ else if(!audioStarted)musicButton.textContent="♫ PLAY MENU MUSIC";
+ else musicButton.textContent="♫ MUSIC ON";
+}
+
 function startMusic(mode){
  initAudio();
  if(!audioContext)return;
@@ -214,29 +293,18 @@ function startMusic(mode){
  if(mode==="menu")menuMusicTick();
  else gameMusicTick();
  musicTimer=setInterval(mode==="menu"?menuMusicTick:gameMusicTick,mode==="menu"?1250:430);
+ updateMusicButton();
 }
 
 function stopMusic(){
  if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
 }
 
-function updateMusicButton(){
- if(!musicEnabled){
-  musicButton.textContent="♫ MUSIC OFF";
- }else if(!audioStarted){
-  musicButton.textContent="♫ PLAY MENU MUSIC";
- }else{
-  musicButton.textContent="♫ MUSIC ON";
- }
-}
-
 function toggleMusic(){
  initAudio();
  if(!audioContext)return;
-
  if(audioContext.state==="suspended")audioContext.resume();
 
- /* First tap starts the menu soundtrack instead of switching it off. */
  if(!audioStarted){
   musicEnabled=true;
   startMusic(running?"game":"menu");
@@ -245,13 +313,8 @@ function toggleMusic(){
  }
 
  musicEnabled=!musicEnabled;
-
- if(!musicEnabled){
-  stopMusic();
- }else{
-  startMusic(running?"game":"menu");
- }
-
+ if(!musicEnabled)stopMusic();
+ else startMusic(running?"game":"menu");
  updateMusicButton();
 }
 
@@ -301,13 +364,14 @@ function returnToMenu(){
  running=false;
  moving=false;
  rotating=false;
+ stopMusic();
  pauseOverlay.classList.add("hidden");
  complete.style.display="none";
  menu.classList.remove("hidden");
  pauseButton.style.display="none";
  message.textContent="FIND THE PORTAL";
+ lastTime=0;
  if(musicEnabled)startMusic("menu");
- updateMusicButton();
 }
 
 pauseButton.addEventListener("click",pauseGame);
@@ -480,10 +544,7 @@ function drawTile(x,y,type,time){
 
 /* MOVING ENERGY BARRIER */
 function hazardPosition(time){
- return{
-  x:2.5+2*Math.sin(time*.00125),
-  y:4
- };
+ return{x:2.5+2*Math.sin(time*.00125),y:4};
 }
 
 function drawHazard(time){
@@ -520,7 +581,6 @@ function drawHazard(time){
  ctx.beginPath();
  ctx.arc(0,0,5*s,0,Math.PI*2);
  ctx.fill();
-
  ctx.restore();
 
  const floor=project(h.x,h.y);
@@ -729,8 +789,8 @@ function move(dx,dy){
   running=false;
   moving=false;
   stopMusic();
-  soundComplete();
   pauseButton.style.display="none";
+  soundComplete();
   document.getElementById("finalEnergy").textContent=energy;
   setTimeout(()=>complete.style.display="flex",220);
  }else{
@@ -775,10 +835,11 @@ document.getElementById("start").onclick=()=>{
  loadLevel();
  menu.classList.add("hidden");
  pauseOverlay.classList.add("hidden");
+ complete.style.display="none";
  running=true;
  pauseButton.style.display="block";
+ lastTime=0;
  if(musicEnabled)startMusic("game");
- updateMusicButton();
 };
 
 document.getElementById("next").onclick=()=>{
@@ -786,12 +847,13 @@ document.getElementById("next").onclick=()=>{
  loadLevel();
  running=true;
  pauseButton.style.display="block";
+ lastTime=0;
  if(musicEnabled)startMusic("game");
 };
 
 loadLevel();
-updateMusicButton();
 pauseButton.style.display="none";
+updateMusicButton();
 requestAnimationFrame(draw);
 </script>
 </body>
