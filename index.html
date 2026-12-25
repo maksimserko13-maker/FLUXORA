@@ -9,196 +9,113 @@
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#08090d;
- color:white;
+html,body{
+ margin:0;width:100%;height:100%;
+ overflow:hidden;background:#08090d;color:white;
  font-family:Arial,sans-serif;
- overflow:hidden;
- touch-action:none;
- user-select:none;
-}
-canvas{
- display:block;
- width:100%;
- height:100%;
+ touch-action:none;user-select:none;
 }
 #game{
- position:relative;
- width:100vw;
- height:100dvh;
+ position:relative;width:100vw;height:100dvh;
  overflow:hidden;
- background:radial-gradient(ellipse at 50% 40%,#18202c,#08090d 75%);
+ background:radial-gradient(ellipse at 50% 40%,#182b3a,#08090d 75%);
 }
+canvas{display:block;width:100%;height:100%}
+
 #top{
- position:absolute;
- top:15px;
- left:15px;
- right:15px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- pointer-events:none;
- z-index:2;
+ position:absolute;top:15px;left:17px;right:17px;
+ display:flex;justify-content:space-between;
+ align-items:center;pointer-events:none;z-index:2;
 }
 .logo{
- font-size:22px;
- font-weight:900;
- letter-spacing:5px;
- color:#fff;
+ font-size:23px;font-weight:900;letter-spacing:5px;
  text-shadow:0 0 15px #e34d32;
 }
-.sub{
- font-size:9px;
- letter-spacing:3px;
- color:#8995a8;
- margin-top:4px;
-}
-.stats{
- text-align:right;
- font-size:12px;
- color:#b8c5d6;
- line-height:1.7;
+.sub{font-size:9px;letter-spacing:3px;color:#8995a8;margin-top:5px}
+.stats{text-align:right;font-size:12px;color:#c5d2e0;line-height:1.8}
+#message{
+ position:absolute;top:91px;left:50%;
+ transform:translateX(-50%);
+ color:#ffad8b;font-size:11px;letter-spacing:2px;
+ white-space:nowrap;z-index:2;
+ text-shadow:0 0 12px #ff5738;
 }
 #controls{
- position:absolute;
- bottom:20px;
- left:0;
- right:0;
- display:flex;
- justify-content:space-between;
- align-items:end;
- padding:0 18px;
- z-index:3;
+ position:absolute;bottom:20px;left:0;right:0;
+ display:flex;justify-content:space-between;
+ align-items:end;padding:0 18px;z-index:3;
 }
 .pad{
  display:grid;
  grid-template-columns:repeat(3,48px);
- grid-template-rows:repeat(2,48px);
- gap:5px;
+ grid-template-rows:repeat(2,48px);gap:5px;
 }
 .ctrl{
  border:1px solid #53677d;
- background:#172331dd;
- color:white;
- border-radius:12px;
- font-size:20px;
- display:flex;
- justify-content:center;
- align-items:center;
+ background:linear-gradient(145deg,#26394bdd,#111d2bdd);
+ color:white;border-radius:12px;
+ font-size:20px;display:flex;
+ justify-content:center;align-items:center;
  touch-action:none;
+ box-shadow:0 5px 15px #0006;
 }
-.ctrl:active{
- background:#e34d32;
-}
+.ctrl:active{background:#a83e30;transform:scale(.94)}
 #rotate{
- width:76px;
- height:76px;
- border:1px solid #ff7954;
- border-radius:50%;
- background:#391d20dd;
- color:#ff9674;
- font-size:12px;
- font-weight:bold;
+ width:78px;height:78px;border:1px solid #ff7954;
+ border-radius:50%;background:#391d20dd;
+ color:#ff9674;font-size:12px;font-weight:bold;
  letter-spacing:1px;
- box-shadow:0 0 20px #ed573333;
-}
-#message{
- position:absolute;
- top:95px;
- left:50%;
- transform:translateX(-50%);
- color:#ffad8b;
- font-size:12px;
- letter-spacing:2px;
- white-space:nowrap;
- z-index:2;
+ box-shadow:0 0 25px #ed573344,inset 0 0 20px #ed573322;
 }
 #menu{
- position:absolute;
- inset:0;
- z-index:10;
- background:radial-gradient(ellipse at center,#1b2635,#08090d 75%);
- display:flex;
- align-items:center;
- justify-content:center;
+ position:absolute;inset:0;z-index:10;
+ background:radial-gradient(ellipse at center,#1b3042,#08090d 75%);
+ display:flex;align-items:center;justify-content:center;
  text-align:center;
 }
-.panel{
- width:min(88%,370px);
-}
+.panel{width:min(88%,370px)}
 .brand{
  font-size:clamp(38px,12vw,60px);
- font-weight:900;
- letter-spacing:9px;
- text-shadow:0 0 30px #f05c38;
+ font-weight:900;letter-spacing:9px;
+ text-shadow:0 0 20px #f05c38,0 0 55px #f05c3855;
 }
-.brandline{
- font-size:10px;
- letter-spacing:5px;
- color:#9ca8b9;
- margin-top:12px;
-}
-.tagline{
- margin:35px 0;
- font-size:12px;
- letter-spacing:3px;
- color:#d5dce7;
-}
+.brandline{font-size:10px;letter-spacing:5px;color:#9ca8b9;margin-top:12px}
+.tagline{margin:35px 0;font-size:11px;letter-spacing:3px;color:#d5dce7}
 .start{
- width:100%;
- padding:17px;
- border:1px solid #ff7954;
+ width:100%;padding:17px;border:1px solid #ff7954;
  border-radius:9px;
  background:linear-gradient(110deg,#8c3027,#e65a38);
- color:white;
- font-size:14px;
- font-weight:bold;
- letter-spacing:4px;
+ color:white;font-size:14px;font-weight:bold;letter-spacing:4px;
+ box-shadow:0 0 25px #e65a3833;
 }
-.info{
- color:#77879a;
- font-size:10px;
- letter-spacing:2px;
- margin-top:25px;
- line-height:2;
-}
+.start:active{transform:scale(.97)}
+.info{color:#77879a;font-size:10px;letter-spacing:2px;margin-top:25px;line-height:2}
+
 #complete{
- position:absolute;
- inset:0;
- z-index:8;
- display:none;
- align-items:center;
- justify-content:center;
- background:#08090deF;
- text-align:center;
+ position:absolute;inset:0;z-index:8;
+ display:none;align-items:center;justify-content:center;
+ background:#08090ded;text-align:center;
 }
-#complete h2{
- font-size:30px;
- letter-spacing:5px;
- color:#ff966d;
-}
+#complete h2{font-size:28px;letter-spacing:4px;color:#ff966d}
 #complete button{
- padding:15px 28px;
- background:#b6422e;
- border:0;
- color:white;
- border-radius:8px;
- font-weight:bold;
+ padding:15px 28px;background:#b6422e;
+ border:0;color:white;border-radius:8px;font-weight:bold;
 }
 .hidden{display:none!important}
+
 @media(max-height:500px){
  #controls{bottom:8px}
  .pad{grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,42px)}
  #rotate{width:65px;height:65px}
  #message{top:65px}
+ .tagline{margin:18px 0}
+ .info{margin-top:12px}
 }
 </style>
 </head>
 
 <body>
 <div id="game">
-
 <canvas id="canvas"></canvas>
 
 <div id="top">
@@ -212,7 +129,7 @@ canvas{
  </div>
 </div>
 
-<div id="message">ROTATE THE WORLD</div>
+<div id="message">FIND THE PORTAL</div>
 
 <div id="controls">
  <div class="pad">
@@ -248,7 +165,6 @@ canvas{
   <button id="next">NEXT LEVEL →</button>
  </div>
 </div>
-
 </div>
 
 <script>
@@ -261,26 +177,31 @@ const levelText=document.getElementById("level");
 const energyText=document.getElementById("energy");
 const message=document.getElementById("message");
 
-let W=0,H=0;
 let orientation=0;
+let visualAngle=0;
+let rotationStart=0;
+let rotationTarget=0;
+let rotationTime=0;
+let rotating=false;
+
 let level=1;
 let energy=0;
 let running=false;
-let anim=0;
+let lastTime=0;
+let elapsed=0;
 
 let player={x:0,y:0};
+let playerVisual={x:0,y:0};
+let playerFrom={x:0,y:0};
+let playerTarget={x:0,y:0};
+let moveTime=0;
+let moving=false;
+
 let map=[];
-let cameraX=0,cameraY=0;
+let particles=[];
+let stars=[];
 
-const TILE=48;
-
-function resize(){
- W=canvas.width=window.innerWidth*devicePixelRatio;
- H=canvas.height=window.innerHeight*devicePixelRatio;
- ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
-}
-window.addEventListener("resize",resize);
-resize();
+const SIZE=6;
 
 const maps=[
  [
@@ -309,38 +230,60 @@ const maps=[
  ]
 ];
 
+function resize(){
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ canvas.width=innerWidth*dpr;
+ canvas.height=innerHeight*dpr;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener("resize",resize);
+resize();
+
 function loadLevel(){
  const source=maps[(level-1)%maps.length];
  map=source.map(row=>row.split(""));
+
  player={x:0,y:0};
+ playerVisual={x:0,y:0};
+ playerFrom={x:0,y:0};
+ playerTarget={x:0,y:0};
+
  orientation=0;
+ visualAngle=0;
+ rotating=false;
+ moving=false;
+
  energy=0;
+ particles=[];
+
  levelText.textContent=String(level).padStart(2,"0");
  energyText.textContent=energy;
  complete.style.display="none";
  message.textContent="FIND THE PORTAL";
 }
 
-function rotatePoint(x,y){
- let cx=x-2.5;
- let cy=y-2.5;
- for(let i=0;i<orientation;i++){
-  [cx,cy]=[-cy,cx];
- }
- return [cx+2.5,cy+2.5];
+function scale(){
+ return Math.min(innerWidth/520,innerHeight/420);
 }
 
 function project(x,y,z=0){
- let [rx,ry]=rotatePoint(x,y);
- const scale=Math.min(innerWidth/520,innerHeight/420);
- const tile=45*scale;
+ const cx=x-2.5;
+ const cy=y-2.5;
+ const a=visualAngle;
+
+ const rx=cx*Math.cos(a)-cy*Math.sin(a);
+ const ry=cx*Math.sin(a)+cy*Math.cos(a);
+
+ const s=scale();
+ const tile=45*s;
+
  return {
   x:innerWidth/2+(rx-ry)*tile*.9,
   y:innerHeight*.43+(rx+ry)*tile*.43-z*tile*.5
  };
 }
 
-function polygon(points,fill,stroke){
+function polygon(points,fill,stroke,width=1){
  ctx.beginPath();
  points.forEach((p,i)=>{
   if(i===0)ctx.moveTo(p.x,p.y);
@@ -351,25 +294,56 @@ function polygon(points,fill,stroke){
  ctx.fill();
  if(stroke){
   ctx.strokeStyle=stroke;
-  ctx.lineWidth=1;
+  ctx.lineWidth=width;
   ctx.stroke();
  }
 }
 
-function drawTile(x,y,type){
+function drawBackground(time){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+
+ const glow=ctx.createRadialGradient(
+  innerWidth/2,innerHeight*.45,5,
+  innerWidth/2,innerHeight*.45,innerWidth*.65
+ );
+ glow.addColorStop(0,"rgba(35,91,112,.19)");
+ glow.addColorStop(1,"rgba(0,0,0,0)");
+
+ ctx.fillStyle=glow;
+ ctx.fillRect(0,0,innerWidth,innerHeight);
+
+ if(stars.length===0){
+  for(let i=0;i<65;i++){
+   stars.push({
+    x:Math.random()*innerWidth,
+    y:Math.random()*innerHeight,
+    size:Math.random()*1.7+.3,
+    phase:Math.random()*6
+   });
+  }
+ }
+
+ stars.forEach(st=>{
+  const alpha=.15+.35*(.5+.5*Math.sin(time*.001+st.phase));
+  ctx.fillStyle=`rgba(165,210,240,${alpha})`;
+  ctx.fillRect(st.x,st.y,st.size,st.size);
+ });
+}
+
+function drawTile(x,y,type,time){
+ if(type==="#")return;
+
  const p=project(x,y);
- const s=Math.min(innerWidth/520,innerHeight/420);
+ const s=scale();
  const a=22*s;
  const b=11*s;
 
- if(type==="#")return;
-
- let color="#263646";
- if(type==="B"){
-  color=orientation%2===1?"#176e75":"#492b30";
- }
- if(type==="P")color="#49312c";
+ let color="#263b4e";
  if(type==="S")color="#294c55";
+ if(type==="P")color="#49312c";
+ if(type==="B")color="#176e75";
+
+ const active=type!=="B"||orientation%2===1;
 
  const top=[
   {x:p.x,y:p.y-b},
@@ -378,69 +352,110 @@ function drawTile(x,y,type){
   {x:p.x-a,y:p.y}
  ];
 
+ // Side faces
  polygon([
   {x:p.x-a,y:p.y},
   {x:p.x,y:p.y+b},
-  {x:p.x,y:p.y+b+8*s},
-  {x:p.x-a,y:p.y+8*s}
- ],"#101923","#314355");
+  {x:p.x,y:p.y+b+9*s},
+  {x:p.x-a,y:p.y+9*s}
+ ],"#101a26","#314355");
 
  polygon([
   {x:p.x+a,y:p.y},
   {x:p.x,y:p.y+b},
-  {x:p.x,y:p.y+b+8*s},
-  {x:p.x+a,y:p.y+8*s}
- ],"#182532","#314355");
+  {x:p.x,y:p.y+b+9*s},
+  {x:p.x+a,y:p.y+9*s}
+ ],"#172736","#314355");
 
- let active=type!=="B"||orientation%2===1;
- polygon(top,active?color:"#302027",active?"#65869b":"#9d4943");
+ // Surface
+ polygon(
+  top,
+  active?color:"#302027",
+  active?"#65869b":"#9d4943"
+ );
 
  if(type==="B"){
+  ctx.save();
+  ctx.shadowBlur=active?12:3;
+  ctx.shadowColor=active?"#39d8d1":"#ed6555";
   ctx.strokeStyle=active?"#39d8d1":"#ed6555";
   ctx.lineWidth=2;
   ctx.beginPath();
   ctx.moveTo(p.x-a*.55,p.y);
   ctx.lineTo(p.x+a*.55,p.y);
   ctx.stroke();
- }
-
- if(type==="P"){
-  ctx.save();
-  ctx.shadowBlur=22;
-  ctx.shadowColor="#ff784c";
-  ctx.strokeStyle="#ff9567";
-  ctx.lineWidth=3;
-  ctx.beginPath();
-  ctx.ellipse(p.x,p.y-9*s,10*s,15*s,0,0,Math.PI*2);
-  ctx.stroke();
   ctx.restore();
  }
 
  if(type==="S"){
-  ctx.fillStyle="#7de8e5";
+  ctx.save();
+  ctx.shadowBlur=18;
+  ctx.shadowColor="#4ce8ff";
+  ctx.fillStyle="#a5ffff";
   ctx.beginPath();
-  ctx.arc(p.x,p.y,3*s,0,Math.PI*2);
+  ctx.arc(p.x,p.y,4*s,0,Math.PI*2);
   ctx.fill();
+  ctx.restore();
+ }
+
+ if(type==="P"){
+  const pulse=1+Math.sin(time*.004)*.13;
+  ctx.save();
+
+  ctx.translate(p.x,p.y-10*s);
+  ctx.scale(pulse,pulse);
+
+  ctx.shadowBlur=28;
+  ctx.shadowColor="#ff7049";
+
+  ctx.strokeStyle="#ffb28a";
+  ctx.lineWidth=3*s;
+  ctx.beginPath();
+  ctx.ellipse(0,0,11*s,17*s,0,0,Math.PI*2);
+  ctx.stroke();
+
+  ctx.strokeStyle="#ff643e";
+  ctx.lineWidth=2*s;
+  ctx.beginPath();
+  ctx.ellipse(0,0,7*s,13*s,0,0,Math.PI*2);
+  ctx.stroke();
+
+  ctx.fillStyle="#ff784c";
+  ctx.globalAlpha=.12;
+  ctx.beginPath();
+  ctx.ellipse(0,0,10*s,15*s,0,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.restore();
  }
 }
 
 function drawPlayer(){
- const p=project(player.x,player.y,1);
- const s=Math.min(innerWidth/520,innerHeight/420);
-
- ctx.save();
- ctx.shadowBlur=25;
- ctx.shadowColor="#4ce8ff";
-
+ const p=project(playerVisual.x,playerVisual.y,1);
+ const s=scale();
  const h=21*s;
  const a=13*s;
+
+ // Ground shadow
+ ctx.save();
+ ctx.globalAlpha=.35;
+ ctx.fillStyle="#40d9ff";
+ ctx.beginPath();
+ ctx.ellipse(p.x,p.y+9*s,13*s,5*s,0,0,Math.PI*2);
+ ctx.fill();
+ ctx.restore();
+
+ // Energy trail
+ ctx.save();
+ ctx.shadowBlur=22;
+ ctx.shadowColor="#4ce8ff";
 
  polygon([
   {x:p.x,y:p.y-h},
   {x:p.x+a,y:p.y-h/2},
   {x:p.x,y:p.y},
   {x:p.x-a,y:p.y-h/2}
- ],"#b9ffff","#ffffff");
+ ],"#d4ffff","#ffffff",1.5);
 
  polygon([
   {x:p.x-a,y:p.y-h/2},
@@ -456,67 +471,151 @@ function drawPlayer(){
   {x:p.x+a,y:p.y}
  ],"#14566b","#52c7df");
 
+ // Highlight
+ ctx.strokeStyle="#caffff";
+ ctx.lineWidth=1.5;
+ ctx.beginPath();
+ ctx.moveTo(p.x,p.y-h);
+ ctx.lineTo(p.x+a,p.y-h/2);
+ ctx.stroke();
+
  ctx.restore();
 }
 
-function draw(){
- ctx.clearRect(0,0,innerWidth,innerHeight);
+function addParticles(x,y,count,color){
+ for(let i=0;i<count;i++){
+  const angle=Math.random()*Math.PI*2;
+  const speed=20+Math.random()*75;
+  particles.push({
+   x,y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   life:.5+Math.random()*.7,
+   max:.5+Math.random()*.7,
+   size:2+Math.random()*3,
+   color
+  });
+ }
+}
 
- const s=Math.min(innerWidth/520,innerHeight/420);
+function updateParticles(dt){
+ particles=particles.filter(p=>p.life>0);
 
- // Background stars
- for(let i=0;i<35;i++){
-  const x=(i*137)%innerWidth;
-  const y=(i*79)%innerHeight;
-  ctx.fillStyle="rgba(150,190,220,.25)";
-  ctx.fillRect(x,y,2,2);
+ particles.forEach(p=>{
+  p.x+=p.vx*dt;
+  p.y+=p.vy*dt;
+  p.life-=dt;
+  p.vx*=.98;
+  p.vy*=.98;
+
+  ctx.save();
+  ctx.globalAlpha=Math.max(0,p.life/p.max);
+  ctx.fillStyle=p.color;
+  ctx.shadowBlur=12;
+  ctx.shadowColor=p.color;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+ });
+}
+
+function update(dt,time){
+ // Smooth world rotation
+ if(rotating){
+  rotationTime+=dt;
+  const t=Math.min(rotationTime/.48,1);
+  const eased=1-Math.pow(1-t,3);
+
+  visualAngle=rotationStart+(rotationTarget-rotationStart)*eased;
+
+  if(t>=1){
+   rotating=false;
+   visualAngle=rotationTarget;
+  }
  }
 
- // Ground glow
- const glow=ctx.createRadialGradient(
-  innerWidth/2,innerHeight*.48,5,
-  innerWidth/2,innerHeight*.48,innerWidth*.5
- );
- glow.addColorStop(0,"rgba(35,91,112,.16)");
- glow.addColorStop(1,"rgba(0,0,0,0)");
- ctx.fillStyle=glow;
- ctx.fillRect(0,0,innerWidth,innerHeight);
+ // Smooth player movement
+ if(moving){
+  moveTime+=dt;
+  const t=Math.min(moveTime/.17,1);
+  const eased=1-Math.pow(1-t,3);
 
- // Draw world in depth order
+  playerVisual.x=playerFrom.x+(playerTarget.x-playerFrom.x)*eased;
+  playerVisual.y=playerFrom.y+(playerTarget.y-playerFrom.y)*eased;
+
+  if(t>=1){
+   moving=false;
+   playerVisual={...playerTarget};
+  }
+ }
+}
+
+function draw(time){
+ const dt=Math.min((time-lastTime)/1000||0,.05);
+ lastTime=time;
+ elapsed+=dt;
+
+ update(dt,time);
+ drawBackground(time);
+
  let tiles=[];
- for(let y=0;y<6;y++){
-  for(let x=0;x<6;x++){
+ for(let y=0;y<SIZE;y++){
+  for(let x=0;x<SIZE;x++){
    tiles.push({x,y,type:map[y][x]});
   }
  }
+
  tiles.sort((a,b)=>{
   const pa=project(a.x,a.y);
   const pb=project(b.x,b.y);
   return pa.y-pb.y;
  });
 
- tiles.forEach(t=>drawTile(t.x,t.y,t.type));
+ tiles.forEach(t=>drawTile(t.x,t.y,t.type,time));
+
  drawPlayer();
 
- // Rotation indicator
+ // Ambient particles around portal
+ const portal=map[5]?.[5]==="P"?project(5,5):null;
+ if(portal){
+  if(Math.random()<.08){
+   particles.push({
+    x:portal.x+(Math.random()-.5)*18,
+    y:portal.y-10*scale(),
+    vx:(Math.random()-.5)*15,
+    vy:-15-Math.random()*25,
+    life:.5+Math.random()*.5,
+    max:1,
+    size:1+Math.random()*2,
+    color:"#ff966d"
+   });
+  }
+ }
+
+ updateParticles(dt);
+
  ctx.fillStyle="#9aaabd";
  ctx.font="11px Arial";
  ctx.textAlign="center";
- ctx.fillText("WORLD ROTATION: "+orientation*90+"°",innerWidth/2,innerHeight-115);
+ ctx.fillText(
+  "WORLD ROTATION: "+orientation*90+"°",
+  innerWidth/2,
+  innerHeight-115
+ );
 
  requestAnimationFrame(draw);
 }
 
 function move(dx,dy){
- if(!running)return;
+ if(!running||moving||rotating)return;
 
- let nx=player.x+dx;
- let ny=player.y+dy;
+ const nx=player.x+dx;
+ const ny=player.y+dy;
 
- if(nx<0||nx>=6||ny<0||ny>=6)return;
+ if(nx<0||nx>=SIZE||ny<0||ny>=SIZE)return;
 
- let tile=map[ny][nx];
-
+ const tile=map[ny][nx];
  if(tile==="#")return;
 
  if(tile==="B"&&orientation%2===0){
@@ -524,30 +623,46 @@ function move(dx,dy){
   return;
  }
 
- player.x=nx;
- player.y=ny;
+ playerFrom={...playerVisual};
+ playerTarget={x:nx,y:ny};
+ player={x:nx,y:ny};
 
- if(tile==="S"||tile==="."||tile==="B"){
-  if(tile==="B"){
-   energy+=10;
-   energyText.textContent=energy;
-   message.textContent="ENERGY COLLECTED!";
-  }else{
-   message.textContent="KEEP MOVING";
-  }
- }
+ moveTime=0;
+ moving=true;
 
- if(tile==="P"){
+ const p=project(nx,ny);
+ addParticles(p.x,p.y,5,"#5deaff");
+
+ if(tile==="B"){
+  energy+=10;
+  energyText.textContent=energy;
+  message.textContent="ENERGY COLLECTED!";
+  addParticles(p.x,p.y,18,"#45eee0");
+ }else if(tile==="P"){
   running=false;
+  moving=false;
   document.getElementById("finalEnergy").textContent=energy;
-  complete.style.display="flex";
+  setTimeout(()=>{
+   complete.style.display="flex";
+  },220);
+ }else{
+  message.textContent="KEEP MOVING";
  }
 }
 
 function rotateWorld(){
- if(!running)return;
+ if(!running||rotating||moving)return;
+
+ rotationStart=visualAngle;
  orientation=(orientation+1)%4;
- message.textContent="WORLD ROTATED: "+orientation*90+"°";
+ rotationTarget=orientation*Math.PI/2;
+ rotationTime=0;
+ rotating=true;
+
+ message.textContent="WORLD ROTATING";
+
+ const p=project(player.x,player.y);
+ addParticles(p.x,p.y,12,"#ff946d");
 }
 
 document.querySelectorAll("[data-move]").forEach(button=>{
@@ -558,6 +673,7 @@ document.querySelectorAll("[data-move]").forEach(button=>{
   left:[-1,0],
   right:[1,0]
  };
+
  button.addEventListener("pointerdown",e=>{
   e.preventDefault();
   move(...moves[dir]);
@@ -570,9 +686,9 @@ document.getElementById("rotate").addEventListener("pointerdown",e=>{
 });
 
 document.getElementById("start").onclick=()=>{
+ loadLevel();
  menu.classList.add("hidden");
  running=true;
- loadLevel();
 };
 
 document.getElementById("next").onclick=()=>{
@@ -582,7 +698,7 @@ document.getElementById("next").onclick=()=>{
 };
 
 loadLevel();
-draw();
+requestAnimationFrame(draw);
 </script>
 </body>
 </html>
